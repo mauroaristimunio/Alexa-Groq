@@ -1,0 +1,14 @@
+import urllib.request
+from ask_sdk_core.skill_builder import SkillBuilder
+from ask_sdk_core.dispatch_components import AbstractRequestHandler
+from ask_sdk_core.utils import is_request_type, is_intent_name, get_slot_value
+
+GROQ_API_KEY = "TU_API_KEY_DE_GROQ"
+MODELO = "llama-3.3-70b-versatile"
+
+def preguntar_groq(texto):
+url = "https://api.groq.com/openai/v1/chat/completions"
+payload = {
+"model": MODELO,
+"messages": [
+{"role": "system", "content":—
